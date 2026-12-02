@@ -1,0 +1,25 @@
+Describe your extension(s) here before implementing them.
+
+Per-stroke color and thickness shifter
+
+This extension changes the colour and thickness of each stroke as the
+drawing is rendered, without changing Point, Line, or Path and without
+breaking existing signatures in evaluator, parser, builtins, errors,
+limits, mutable_dict, or app.gleam. The draw language still returns the
+same List(Path) of Line shapes; the shifter lives in the animation UI
+and the renderer, so every existing example and Gradescope path keeps
+working.
+
+At the bottom of the canvas there is a stroke panel where the user can
+type base RGB channel values (0–255 for red, green, and blue) and a
+thickness increase applied to every later stroke. Stroke 0 uses the RGB
+values and the Path's own thickness. Stroke 1 shifts each colour channel
+by a fixed step (wrapping at 255) and adds the thickness delta once,
+stroke 2 shifts twice, and so on. Changing any of those fields redraws
+the current program immediately with the new palette and widths, while
+play, pause, reset, the shape slider, and the drawing library behave as
+before.
+
+The result is a per-stroke colour or thickness shift the user controls
+from the bottom panel, implemented as a rendering addition rather than a
+change to Point, Line, Path, or Shape constructors.
